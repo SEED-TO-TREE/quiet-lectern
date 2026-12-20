@@ -21,7 +21,7 @@ Built for the [Presage SmartSpectra SDK Challenge, Round Two](https://dev.to/cha
 | ![A table holds the page](docs/table_holds.png) | ![The end of a chapter](docs/chapter_read.png) |
 | **Tables and code hold the page** until you pull again. | **The end of a chapter** says how it was read, and the reply box opens. |
 | ![While the answer is written, other books are offered](docs/while_it_writes.png) | ![A file next to the page](docs/file_beside_page.png) |
-| **While it writes,** Command 1 takes you to another book that is ready. | **What it made** opens next to the page. |
+| **While it writes,** Command 1, 2 or 3 takes you to another book that is ready. | **What it made** opens next to the page. |
 
 ![The same chapter in six styles](docs/six_styles.png)
 
