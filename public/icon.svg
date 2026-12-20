@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- An open book, and one point of light where the next line is being pulled in. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b13"/><stop offset="1" stop-color="#140d09"/></linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="204" fill="url(#bg)"/>
+  <!-- two pages -->
+  <path d="M492 356 Q356 292 200 330 V690 Q356 652 492 716 Z" fill="#f4ead2"/>
+  <path d="M532 356 Q668 292 824 330 V690 Q668 652 532 716 Z" fill="#f4ead2"/>
+  <!-- the line being read, and where it has reached -->
+  <path d="M592 500 Q640 482 690 478" stroke="#2a1b13" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <circle cx="752" cy="482" r="30" fill="#ee7d32"/>
+</svg>

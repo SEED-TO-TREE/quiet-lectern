@@ -1,0 +1,30 @@
+{
+  "name": "quiet-lectern",
+  "version": "0.1.0",
+  "description": "Read your AI sessions like books. The page only moves when your mouth does.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "hooks:install": "node lib/install-hooks.js",
+    "hooks:remove": "node lib/install-hooks.js --remove",
+    "service:install": "node lib/service.js",
+    "service:remove": "node lib/service.js --remove",
+    "app:install": "node lib/app-install.js",
+    "app:remove": "node lib/app-install.js --remove"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.352",
+    "@highlightjs/cdn-assets": "^11.13.0",
+    "dompurify": "^3.2.0",
+    "marked": "^15.0.0"
+  },
+  "optionalDependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  }
+}

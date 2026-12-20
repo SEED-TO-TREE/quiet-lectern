@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- nothing on this page may load from anywhere but this server: an answer cannot make the page fetch an address -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Lectern</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#100d0b">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="dust"></div>
+
+<section id="shelf" class="view">
+  <nav class="bar">
+    <span class="brand">Quiet Lectern</span>
+    <span class="grow"></span>
+    <button class="tool primary" id="new-link"><i>＋</i>New book</button>
+    <!-- everything else lives behind one button, so the shelf stays a shelf -->
+    <span class="menu">
+      <button class="tool round" id="bell-link" title="alerts: what finished while you were elsewhere"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b id="bell-n" hidden></b></button>
+      <button class="tool round" id="more-link" title="more" aria-haspopup="true" aria-expanded="false"><span class="dots"><i></i><i></i><i></i></span></button>
+      <div id="more" hidden>
+        <h6>The shelf</h6>
+        <button class="tool" id="group-link" title="stand the books by folder, or simply by most recent"><i>▥</i><span>Arrange</span><em id="group-v"></em></button>
+        <button class="tool" id="records-link" title="what was read, and how"><i>≡</i><span>Records</span></button>
+        <h6>Settings</h6>
+        <button class="tool" data-style title="paper, ink, text size"><i>◐</i><span>Style</span></button>
+        <button class="tool" id="notify-link"><i>♪</i><span>Notifications</span><em id="notify-v"></em></button>
+        <button class="tool" id="nextup-link" title="while an answer is being written, offer the books that have something ready"><i>❏</i><span>Suggest next book</span><em id="nextup-v"></em></button>
+        <button class="tool" id="consent-link"><i>◉</i><span>Camera &amp; data</span></button>
+        <button class="tool" id="setup-link" title="key, hooks, app"><i>⚙</i><span>Setup</span></button>
+        <div class="legend"><span><i class="chip writing"></i>faded: still being written</span><span><i class="chip unread"></i>pulled forward: a chapter to read</span><span><i class="chip read"></i>flush: all read</span></div>
+      </div>
+    </span>
+  </nav>
+  <header><span class="rule"></span><h1>The Shelf</h1><span class="rule"></span></header>
+  <!-- one quiet line says which books are standing; a click opens the choice, and it stays -->
+  <a id="f-chip" title="choose which books stand on the shelf"></a>
+  <div id="f-pop" hidden>
+    <div class="filters">
+      <span class="flabel">Books worked on in</span>
+      <span class="seg" id="f-time"><button data-h="0">any time</button><button data-h="1">1 h</button><button data-h="6">6 h</button><button data-h="24">24 h</button><button data-h="168">7 d</button></span>
+      <span class="flabel">from</span>
+      <div id="f-folder" class="flist" role="listbox" aria-label="folder"></div>
+      <a id="f-clear">show every book</a>
+    </div>
+  </div>
+  <div id="spine-tip" hidden></div>
+  <div id="row" class="row"></div>
+  <div class="plank"></div>
+  <div id="cover-veil" hidden><aside id="cover" class="cover"></aside></div>
+  <footer>
+    <a id="old-link" hidden></a>
+  </footer>
+</section>
+
+<section id="reader" class="view no-file" hidden>
+  <div id="switch" hidden></div>
+  <!-- laid out like an editor: files on the left, the open file in the middle, the book (and its reply) on the right -->
+  <aside id="tree">
+    <header><b id="tree-title">Files</b><span class="grow"></span><a id="tree-find" title="find in this folder (Cmd+Shift+F)">⌕</a><a id="tree-new" title="a new book in this folder">＋</a><a id="tree-refresh" title="refresh">↻</a></header>
+    <div id="tree-search" hidden><input id="tree-q" type="search" placeholder="Find in this folder" spellcheck="false" autocomplete="off"><span id="tree-q-n"></span></div>
+    <div id="tree-path"></div>
+    <div id="tree-body"></div>
+    <div id="signals" hidden>
+      <header><b>Live signals</b><span class="badge" id="sig-state">off</span><span class="grow"></span><a id="sig-close">close</a></header>
+      <div class="src">Presage SmartSpectra SDK · this Mac's camera · nothing is recorded</div>
+      <video id="sig-video" autoplay muted playsinline hidden></video>
+      <div class="sig"><div class="lbl"><b>Mouth opening</b><span id="sig-mouth-v"></span></div><canvas id="sig-mouth"></canvas><div class="cap">lip gap over face height, last 10 s. Shaded = pulling the page.</div></div>
+      <div class="sig"><div class="lbl"><b>Chest breathing</b><span id="sig-breath-v"></span></div><canvas id="sig-breath"></canvas><div class="cap">last 20 s. Drawn and counted. A long exhale sweeps in the rest of the paragraph.</div></div>
+      <div class="foot"><span id="sig-rate"></span></div>
+      <label class="prev"><input type="checkbox" id="sig-preview"> show the camera</label>
+      <button id="sig-power" type="button"><i></i><span id="sig-power-t">Turn the camera on</span></button>
+      <div class="hint" id="sig-hint"></div>
+    </div>
+    <div id="tree-grip" title="drag to make this column wider or narrower (double-click to reset)"></div>
+  </aside>
+  <section id="viewer">
+    <div id="tabs"></div>
+    <div id="viewer-body"></div>
+  </section>
+  <div id="bookpane">
+    <div id="wrap"><article id="page"></article></div>
+    <button id="follow" hidden>&darr; back to my line</button>
+    <canvas id="breath" height="46"></canvas>
+    <div id="dock" class="locked">
+      <div id="nextup" hidden></div>
+      <div id="dock-queue" hidden></div>
+      <div id="dock-files" hidden></div>
+      <div class="composer">
+        <button id="dock-attach" class="ghost" title="attach an image (or paste or drop one)">+</button>
+        <input id="dock-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+        <textarea id="dock-text" rows="1" disabled></textarea>
+        <button id="dock-mic" class="ghost" hidden title="dictate (hold this button or Cmd+D and speak): speech becomes text on this Mac, nothing is recorded"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        <button id="dock-move" class="ghost" hidden title="copy the reply instead of sending it">⧉</button>
+        <button id="dock-main" class="send" disabled title="Send (Enter)"><span id="dock-main-label">Send</span><i>↑</i></button>
+      </div>
+      <div id="dock-note"></div>
+    </div>
+  </div>
+  <div id="hud">
+    <button class="hbtn" id="back" title="back to the shelf (Esc)"><i>←</i>Shelf</button>
+    <button class="hbtn" id="books-link" title="go straight to another book"><i>❏</i>Books<b id="books-n" hidden></b></button>
+    <button class="hbtn" id="prev-link" hidden><i>↩</i><span id="prev-name"></span></button>
+    <button class="hbtn" id="alerts-link" title="alerts: what finished while you were elsewhere"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Alerts<b id="alerts-n" hidden></b></button>
+    <button class="hbtn" id="files-link" title="show or hide the files (F)"><i>▤</i>Files</button>
+    <button class="hbtn" id="signals-link" title="show what the camera is reading, live (S)"><i>∿</i>Signals</button>
+    <span class="status"><span class="lamp" id="lamp"></span><span id="camera-note">Camera off · hold Space to read</span></span>
+    <span class="ctl"><label>Each pull opens a</label><span class="seg" id="unit-seg"><button data-u="word">Word</button><button data-u="sentence">Sentence</button><button data-u="paragraph">Paragraph</button></span></span>
+    <span class="ctl"><label for="cps">Speed</label><input type="range" id="cps" min="8" max="80" step="2"><span id="cps-v"></span></span>
+    <button class="hbtn" id="pause-link" title="hold the text where it is: mouth and breath do nothing until you go on (P)"><i>❚❚</i><span>Pause</span></button>
+    <button class="hbtn" id="reply-link" hidden title="write a reply (Cmd+Enter)"><i>✎</i>Reply</button>
+    <button class="hbtn" id="show-all" title="open everything that is left (Shift+Enter). Counted as by hand."><i>≫</i>Show all</button>
+    <button class="hbtn" data-style title="style"><i>◐</i>Style</button>
+    <button class="hbtn round" id="keys-link" title="keyboard">?</button>
+    <select id="unit" hidden><option value="word">word</option><option value="sentence">sentence</option><option value="paragraph">paragraph</option></select>
+  </div>
+  <div id="keys" hidden>
+    <h4>Keyboard</h4>
+    <div><kbd>Space</kbd><span>pull the next passage (hold, or tap)</span></div>
+    <div><kbd>P</kbd><span>pause, and go on (Space goes on too)</span></div>
+    <div><kbd>Shift</kbd><kbd>Enter</kbd><span>show all that is left</span></div>
+    <div><kbd>⌘</kbd><kbd>Enter</kbd><span>reply now, before finishing</span></div>
+    <div><kbd>F</kbd><span>show or hide the files</span></div>
+    <div><kbd>S</kbd><span>show or hide the live signals</span></div>
+    <div><kbd>Esc</kbd><span>close the open file, then back to the shelf</span></div>
+  </div>
+</section>
+
+<section id="consent" class="sheet" hidden>
+  <div class="card">
+    <h2>Before the camera turns on</h2>
+    <p>Quiet Lectern lets you read your AI sessions like a book. The page only moves when your mouth does: a small silent movement pulls the next paragraph. To see that, it uses your camera through the Presage SmartSpectra SDK.</p>
+    <ul>
+      <li><b>What is read from the camera:</b> face landmarks, reduced on this machine to one number (how open your mouth is), and the chest breathing trace, drawn as the line at the bottom of the page.</li>
+      <li><b>Microphone:</b> off unless you press the dictation button in the reply box (Quiet Lectern app only). While it is on, speech becomes text on this Mac; audio is not stored or sent anywhere. Reading never listens: Quiet Lectern does not check what you say, only that your mouth moved.</li>
+      <li><b>Not stored:</b> video, landmarks, or the breathing trace. Only counts are kept (how many passages you pulled, how many breaths, how long), in a file on this Mac that you can delete.</li>
+      <li><b>Network:</b> SDK telemetry is off. The SDK still contacts Presage to check the API key and usage. Quiet Lectern does not request breathing rate or pulse, because the SDK sends those values to a Presage AI service on its own.</li>
+      <li><b>Your text:</b> chapters come from your own Claude Code sessions on this Mac. Quiet Lectern does not send them anywhere and does not summarize them. A reply you send from a book goes through Claude Code, as it would from the terminal.</li>
+      <li>This is a reading aid. It does not measure attention or health.</li>
+    </ul>
+    <div class="actions">
+      <button id="consent-yes" class="primary">Turn on the camera</button>
+      <button id="consent-no">Read without the camera</button>
+    </div>
+  </div>
+</section>
+
+<section id="records" class="sheet" hidden>
+  <div class="card"><h2>Records</h2><div id="records-body"></div>
+    <div class="actions"><button id="records-close">Close</button><button id="records-clear">Delete all books and records</button></div></div>
+</section>
+
+<section id="new" class="sheet" hidden>
+  <!-- a finder: choose the folder a new session works in, then write its first prompt -->
+  <div class="card finder">
+    <header><h2>A new book</h2><span class="grow"></span><a id="new-cancel">close</a></header>
+    <div class="panes">
+      <nav id="places"></nav>
+      <div class="main">
+        <div id="crumbs"></div>
+        <div id="picker"></div>
+      </div>
+    </div>
+    <div class="begin">
+      <div class="chosen"><span>This book will work in</span><input id="new-cwd" type="text" spellcheck="false"></div>
+      <textarea id="new-prompt" rows="3" placeholder="What should it do first?   (Enter to begin, Shift+Enter for a new line)"></textarea>
+      <div class="row2"><button id="new-go" class="primary">Begin</button><span class="note" id="new-note"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="sheet" hidden>
+  <div class="card"><h2>Setup</h2>
+    <p>Quiet Lectern reads with the space bar as soon as it starts. These connect the rest.</p>
+    <div id="setup-rows"></div>
+    <div class="actions"><button id="setup-close" class="primary">Done</button></div></div>
+</section>
+
+<section id="perm" class="sheet" hidden>
+  <div class="card"><h2>A question before it continues</h2>
+    <p id="perm-what"></p><pre id="perm-input"></pre>
+    <p class="note">Quiet Lectern never approves this for you. Tools that your own Claude Code settings already allow run without asking, as they do in the terminal.</p>
+    <div class="actions"><button id="perm-allow" class="primary">Allow once</button><button id="perm-deny">Deny</button></div></div>
+</section>
+<div id="alerts" hidden></div>
+<div id="toast" hidden></div>
+<div id="offline" hidden><b>Quiet Lectern is not running.</b> Open the Quiet Lectern app again, or run <code>npm start</code> in its folder. This page reconnects by itself.</div>
+
+<aside id="styles" hidden>
+  <h4>Style</h4><div class="grid" id="style-grid"></div>
+  <label class="line">text size <input type="range" id="text-size" min="-4" max="8" step="1"><span id="text-size-v"></span></label>
+</aside>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
