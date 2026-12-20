@@ -23,6 +23,10 @@ Built for the [Presage SmartSpectra SDK Challenge, Round Two](https://dev.to/cha
 | ![While the answer is written, other books are offered](docs/while_it_writes.png) | ![A file next to the page](docs/file_beside_page.png) |
 | **While it writes,** Command 1, 2 or 3 takes you to another book that is ready. | **What it made** opens next to the page. |
 
+**The panel with the camera picture is optional.** Press `S` to close it and `F` to hide the files, and only the page is left. Lips and breath work the same.
+
+![Only the page, with a thin breathing line at the bottom](docs/page_only.png)
+
 ![The same chapter in six styles](docs/six_styles.png)
 
 ## Quick start
