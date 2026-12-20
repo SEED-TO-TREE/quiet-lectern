@@ -4,6 +4,8 @@
 
 ![Word mode: my face, the mouth trace and the breathing trace on the left, the page on the right](docs/reading_along.png)
 
+**[Watch the demo (2:55)](https://youtu.be/9RqWMOukcEs)**
+
 AI output streams at you faster than you can read, so you skim it and type the next prompt. Quiet Lectern turns that around. Each Claude Code session is a book on a shelf, each answer is a chapter, and the text stays blank until you pull it in: one small, silent movement of your lips brings the next paragraph, or you read along under your breath and the words follow you. When you reach the end of a chapter, the reply box opens and your reply continues the session.
 
 A lectern is where you read aloud. This one is quiet, so it works in a library or an open office: the camera reads the shape of your mouth, never your voice.
